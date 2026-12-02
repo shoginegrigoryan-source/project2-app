@@ -1,10 +1,7 @@
 import streamlit as st
 import pandas as pd
 import boto3
-import os
-st.write("Using key:", (os.environ.get("AWS_ACCESS_KEY_ID") or "NONE")[:8] + "...")
-st.write("Region:", os.environ.get("AWS_DEFAULT_REGION"))
-st.write("Caller:", boto3.client("sts").get_caller_identity()["Arn"].split("/")[-1])
+
 
 st.set_page_config(page_title="IE 6600 Deployment Demo", layout="wide")
 st.title("Deployment Demo: Reading From S3 on Render")
